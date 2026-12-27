@@ -1,4 +1,5 @@
 import { getAllArticles, getArticle, getRelatedArticles, getGraveNumber } from '@/lib/articles'
+import { getReadingPerspective } from '@/lib/reading-perspectives'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -155,6 +156,7 @@ export default async function ArticlePage(props: PageProps<'/articles/[slug]'>) 
                 status={r.status}
                 category={r.category}
                 description={r.description}
+                readingPerspective={getReadingPerspective(slug, r.slug, article.category)}
               />
             ))}
           </div>

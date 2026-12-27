@@ -191,6 +191,7 @@ export interface MemorialCardProps {
   status: string
   category: string
   description?: string
+  readingPerspective?: string
   variant?: 'stone' | 'monument' | 'index'
 }
 
@@ -203,6 +204,7 @@ export function MemorialCard({
   status,
   category,
   description,
+  readingPerspective,
   variant = 'stone',
 }: MemorialCardProps) {
   /* —— index row variant —— */
@@ -322,6 +324,24 @@ export function MemorialCard({
           }}
         >
           {description}
+        </p>
+      )}
+      {readingPerspective && !mon && (
+        <p
+          className="memorial-card__reading-perspective"
+          style={{
+            marginTop: 16,
+            paddingTop: 12,
+            borderTop: '1px solid var(--ink-200)',
+            fontFamily: "var(--font-serif), 'Shippori Mincho', serif",
+            fontSize: 14,
+            lineHeight: 1.8,
+            color: 'var(--text-secondary)',
+            overflowWrap: 'anywhere',
+          }}
+        >
+          <span style={{ fontWeight: 700, color: 'var(--sumi)' }}>読み比べる視点：</span>
+          {readingPerspective}
         </p>
       )}
     </a>
