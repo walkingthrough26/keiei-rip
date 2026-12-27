@@ -1,16 +1,14 @@
 import { getAllArticles } from '@/lib/articles'
+import { getArchiveStats } from '@/lib/archive-stats'
 import { MemorialCard, SectionLabel, StatPlaque } from '@/components/ui'
 
 export default function Home() {
   const articles = getAllArticles() // newest-first
-  const total = articles.length
+  const { total, oldestYear, newestYear } = getArchiveStats(articles)
   const featured = articles[0]
   const rest = articles.slice(1)
 
   const distinctCategories = new Set(articles.map((a) => a.category)).size
-  const years = articles.map((a) => a.year)
-  const oldestYear = Math.min(...years)
-  const newestYear = Math.max(...years)
 
   // grave numbers: earliest = 0001, newest gets the highest
   const numberFor = (idx: number) => String(total - idx).padStart(4, '0')
@@ -77,8 +75,8 @@ export default function Home() {
         >
           <StatPlaque onDark accent value={total} unit="基" label="埋葬された事業" />
           <StatPlaque onDark value={distinctCategories} unit="類型" label="失敗のかたち" />
-          <StatPlaque onDark value={oldestYear} label="最古の記録" sub="EARLIEST" />
-          <StatPlaque onDark value={newestYear} label="最新の記録" sub="LATEST" />
+          <StatPlaque onDark value={oldestYear ?? '—'} label="最古の記録" sub="EARLIEST" />
+          <StatPlaque onDark value={newestYear ?? '—'} label="最新の記録" sub="LATEST" />
         </div>
       </section>
 
